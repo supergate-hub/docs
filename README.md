@@ -18,7 +18,9 @@ layout, content rules, and commands to run before committing.
 ## License
 
 Code is licensed under the [Apache License 2.0](LICENSE). Documentation content in
-`content/` is licensed under [CC BY 4.0](LICENSE-docs).
+`content/` is licensed under [CC BY 4.0](LICENSE-docs), except the legal documents in
+`content/docs/legal/`, such as the privacy policy. Supergate Inc. reserves all rights in
+those, and neither license applies to them.
 
 Supergate and the Supergate logo are trademarks of Supergate Inc. Neither license
 grants permission to use them.
