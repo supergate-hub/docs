@@ -3,6 +3,7 @@ import { DocsLayout as AskAiLayout } from '@/components/ai/layout';
 import { HeaderActions } from '@/components/header-actions';
 import { MobileHeader } from '@/components/mobile-header';
 import { SectionLayout } from '@/components/section-layout';
+import { TopNavbar } from '@/components/top-navbar';
 import { baseOptions } from '@/lib/layout.shared';
 import { getProduct, isLegalPath } from '@/lib/product';
 import { askAiEnabled } from '@/lib/shared';
@@ -13,7 +14,7 @@ const DocsLayout = askAiEnabled ? AskAiLayout : SectionLayout;
 
 export default function Layout({ children }: LayoutProps<'/'>) {
   const tree = source.getPageTree();
-  // The product dropdown lists products only; Legal is reached from the header.
+  // The product dropdown lists products only; Legal is reached from the navbar.
   const tabs = getLayoutTabs(tree, {
     transform(option, node) {
       // Unbind tabs from their folders so they match by URL instead. Folder-bound
@@ -31,13 +32,16 @@ export default function Layout({ children }: LayoutProps<'/'>) {
   }).filter((tab) => !isLegalPath(tab.url));
 
   return (
-    <DocsLayout
-      tree={tree}
-      tabs={tabs}
-      slots={{ actions: HeaderActions, header: MobileHeader }}
-      {...baseOptions()}
-    >
-      {children}
-    </DocsLayout>
+    <>
+      <TopNavbar />
+      <DocsLayout
+        tree={tree}
+        tabs={tabs}
+        slots={{ actions: HeaderActions, header: MobileHeader }}
+        {...baseOptions()}
+      >
+        {children}
+      </DocsLayout>
+    </>
   );
 }

@@ -50,6 +50,8 @@ Run `pnpm lint`, `pnpm types:check`, and `pnpm build` before committing.
 | `components/mdx.tsx`                                | Components available in MDX without imports                                                                       |
 | `components/search-dialog.tsx`                      | Search dialog that queries the exported index in the browser                                                      |
 | `app/(docs)/`                                       | Docs layout and the catch-all page route at the site root                                                         |
+| `components/top-navbar.tsx`                         | Desktop navbar over the Spacious layout: logo, Docs and Legal tabs, GitHub, theme, Contact, Log in                |
+| `app/global.css`                                    | Theme colors, and the VESSL-style frame and sidebar styles, which select Spacious's markup                        |
 | `app/api/search/`                                   | Search index, exported at build time                                                                              |
 | `app/llms.txt`, `app/llms-full.txt`, `app/llms.mdx` | Machine-readable docs for AI agents                                                                               |
 | `app/og/`                                           | Generated Open Graph images                                                                                       |
@@ -58,6 +60,11 @@ Run `pnpm lint`, `pnpm types:check`, and `pnpm build` before committing.
 | `renovate.json`                                     | Weekly dependency update PRs. Pin each action by SHA with a `# vX.Y.Z` comment, which Renovate needs to update it |
 
 Do not edit generated output in `.source/`, `.next/`, or `out/`.
+
+The layout follows VESSL's docs: a full-width navbar, the sidebar on a light canvas, and the
+page in a white panel. `app/global.css` hides the Spacious sidebar's logo row and restyles its
+items through `#nd-sidebar` selectors, so check the sidebar in the browser after a Fumadocs
+update.
 
 ## Deployment
 
