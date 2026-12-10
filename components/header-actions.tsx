@@ -7,6 +7,7 @@ import { ThemeSwitch } from 'fumadocs-ui/layouts/shared/slots/theme-switch';
 import { useSpaciousLayout } from 'fumadocs-ui/layouts/spacious';
 import { MessageCircle, SunMoon } from 'lucide-react';
 import type { ComponentProps } from 'react';
+import { SectionLinks } from '@/components/section-links';
 import { cn } from '@/lib/cn';
 
 const iconButton = cn(
@@ -26,6 +27,7 @@ export function HeaderActions({ className, ...props }: ComponentProps<'div'>) {
       className={cn('flex items-center gap-1 rounded-lg bg-fd-background', className)}
       {...props}
     >
+      <SectionLinks />
       {aiChat && !aiChat.open && (
         <button
           type="button"

@@ -152,13 +152,18 @@ never a build variable.
 ### Legal pages
 
 `content/docs/legal/` holds the privacy policy, the cookie list, and the website terms of
-use, and later the service terms for the console. It is a root folder like a product, but
-not a product, so leave it out of `lib/product.ts`.
+use, and later the service terms for the console. Its `index.mdx` is an overview that lists
+them. It is a root folder, so it gets its own sidebar, but it is not a product: it stays out
+of `products` in `lib/product.ts` and out of the product dropdown, which `SectionLayout`
+hides on legal pages. The Docs and Legal links in the page header and the mobile navbar
+(`components/section-links.tsx`) switch between the two sections, like the tabs in VESSL's
+docs.
 
 - A commit here is public as soon as it is pushed, even on a branch. Draft and review
   legal text elsewhere, and commit only text that @supergate-jhbyun has approved.
 - A legal page is in force once it merges, so it never carries a `Draft` callout. Give
-  each page an effective date at the top, such as `Effective date: December 15, 2026`.
+  each document an effective date at the top, such as `Effective date: December 15, 2026`.
+  The overview needs none.
 - To revise a page, first copy the version in force to
   `content/docs/legal/archive/<page>-<effective date>.mdx`, such as
   `archive/privacy-2026-12-15.mdx`. Leave archived pages out of `meta.json` and link them

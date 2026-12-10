@@ -1,5 +1,6 @@
 'use client';
-import { type DocsLayoutProps, DocsLayout as Layout } from 'fumadocs-ui/layouts/spacious';
+import type { DocsLayoutProps } from 'fumadocs-ui/layouts/spacious';
+import { SectionLayout as Layout } from '@/components/section-layout';
 import { AIChat, AIChatPanel, useAIChat } from './search';
 
 // The Spacious layout opens the chat from its header Ask AI button (components/header-actions.tsx).

@@ -1,17 +1,19 @@
 import { getLayoutTabs } from 'fumadocs-ui/layouts/shared';
-import { DocsLayout as SpaciousLayout } from 'fumadocs-ui/layouts/spacious';
 import { DocsLayout as AskAiLayout } from '@/components/ai/layout';
 import { HeaderActions } from '@/components/header-actions';
+import { MobileHeader } from '@/components/mobile-header';
+import { SectionLayout } from '@/components/section-layout';
 import { baseOptions } from '@/lib/layout.shared';
-import { getProduct } from '@/lib/product';
+import { getProduct, isLegalPath } from '@/lib/product';
 import { askAiEnabled } from '@/lib/shared';
 import { source } from '@/lib/source';
 
 // Without the chat wrapper, the header shows no Ask AI button.
-const DocsLayout = askAiEnabled ? AskAiLayout : SpaciousLayout;
+const DocsLayout = askAiEnabled ? AskAiLayout : SectionLayout;
 
 export default function Layout({ children }: LayoutProps<'/'>) {
   const tree = source.getPageTree();
+  // The product dropdown lists products only; Legal is reached from the header.
   const tabs = getLayoutTabs(tree, {
     transform(option, node) {
       // Unbind tabs from their folders so they match by URL instead. Folder-bound
@@ -26,10 +28,15 @@ export default function Layout({ children }: LayoutProps<'/'>) {
         icon: <div style={{ color: `var(--product-${product}-color)` }}>{node.icon}</div>,
       };
     },
-  });
+  }).filter((tab) => !isLegalPath(tab.url));
 
   return (
-    <DocsLayout tree={tree} tabs={tabs} slots={{ actions: HeaderActions }} {...baseOptions()}>
+    <DocsLayout
+      tree={tree}
+      tabs={tabs}
+      slots={{ actions: HeaderActions, header: MobileHeader }}
+      {...baseOptions()}
+    >
       {children}
     </DocsLayout>
   );
