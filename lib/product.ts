@@ -8,9 +8,16 @@ export function getProduct(segment: string | undefined): Product | undefined {
 }
 
 /**
- * Legal pages (content/docs/legal) are a root folder with their own sidebar, but not a product:
- * they stay out of the product dropdown and are reached from the header instead.
+ * Root folders beside the product docs, such as content/docs/legal. Each has its own sidebar,
+ * but they are not products: they stay out of the product dropdown and are reached from the
+ * navbar tabs instead.
  */
-export function isLegalPath(pathname: string): boolean {
-  return pathname === '/legal' || pathname.startsWith('/legal/');
+export const sections = ['pricing', 'legal'] as const;
+
+export type Section = (typeof sections)[number];
+
+export function getSection(pathname: string): Section | undefined {
+  return sections.find(
+    (section) => pathname === `/${section}` || pathname.startsWith(`/${section}/`),
+  );
 }
