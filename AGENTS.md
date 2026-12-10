@@ -14,6 +14,9 @@ Public documentation site for Supergate's three products, built with
 | Token Factory (OpenAI-compatible inference API) | `content/docs/token-factory/` | `/token-factory` |
 | Bio Pipeline                                    | `content/docs/bio/`           | `/bio`           |
 
+Legal documents for supergate.cloud and the products, such as the privacy policy, live
+in `content/docs/legal/` at `/legal`; see [Legal pages](#legal-pages).
+
 The marketing landing site is a separate project. This app only serves docs, so the
 docs live at the site root and the hub page is `/`. The site is a static export
 published to GitHub Pages at https://docs.supergate.cloud; see [Deployment](#deployment).
@@ -89,15 +92,15 @@ time; otherwise the header has no Ask AI button. GitHub Pages has no server, so 
 deployed chat endpoint is a Cloudflare Worker in `worker/`. The Next.js route
 `/api/chat` serves the same logic under `pnpm dev` and returns 404 when the flag is off.
 
-| Path                           | Purpose                                                                              |
-| ------------------------------ | ------------------------------------------------------------------------------------ |
-| `lib/ai/assistant.ts`          | Docs index, `search`/`read` tools, instructions, model list, and `llms*.txt` parsing |
-| `lib/ai/types.ts`              | Chat message and tool types shared by the panel, the route, and the Worker           |
-| `app/api/chat/route.ts`        | Chat endpoint for `pnpm dev`; builds the index from the docs source                  |
-| `worker/`                      | Chat endpoint for the static site (Cloudflare Worker, `wrangler.jsonc`)              |
-| `scripts/build-worker-docs.ts` | Writes the docs the Worker bundles, from `out/llms*.txt`                             |
-| `components/ai/`               | Chat panel and layout wrapper                                                        |
-| `scripts/ask-ai-eval/`         | Rule-based eval that compares the current setup with a baseline                      |
+| Path                           | Purpose                                                                             |
+| ------------------------------ | ----------------------------------------------------------------------------------- |
+| `lib/ai/assistant.ts`          | Docs index (without `/legal`), `search`/`read` tools, instructions, models, parsing |
+| `lib/ai/types.ts`              | Chat message and tool types shared by the panel, the route, and the Worker          |
+| `app/api/chat/route.ts`        | Chat endpoint for `pnpm dev`; builds the index from the docs source                 |
+| `worker/`                      | Chat endpoint for the static site (Cloudflare Worker, `wrangler.jsonc`)             |
+| `scripts/build-worker-docs.ts` | Writes the docs the Worker bundles, from `out/llms*.txt`                            |
+| `components/ai/`               | Chat panel and layout wrapper                                                       |
+| `scripts/ask-ai-eval/`         | Rule-based eval that compares the current setup with a baseline                     |
 - Keep `lib/ai/assistant.ts` and `lib/ai/types.ts` free of Next.js, Fumadocs, and React
   imports. The Worker and the eval import them outside the app.
 - `components/ai/chat`, `components/codeblock.tsx`, `components/tabs`, `components/ui`,
@@ -144,6 +147,24 @@ never a build variable.
 - Link to other pages with relative file paths (`./quickstart.mdx`) or absolute
   docs URLs (`/cloud/quickstart`).
 - Mark unfinished pages with a `<Callout type="warn" title="Draft">` at the top.
+  Legal pages are the exception; see below.
+
+### Legal pages
+
+`content/docs/legal/` holds the privacy policy and the cookie list, and later the terms
+of service. It is a root folder like a product, but not a product, so leave it out of
+`lib/product.ts`.
+
+- A commit here is public as soon as it is pushed, even on a branch. Draft and review
+  legal text elsewhere, and commit only text that @supergate-jhbyun has approved.
+- A legal page is in force once it merges, so it never carries a `Draft` callout. Give
+  each page an effective date at the top, such as `Effective date: December 15, 2026`.
+- To revise a page, first copy the version in force to
+  `content/docs/legal/archive/<page>-<effective date>.mdx`, such as
+  `archive/privacy-2026-12-15.mdx`. Leave archived pages out of `meta.json` and link them
+  from a "Previous versions" list at the end of the current page.
+- Ask AI does not index pages under `/legal` (`isLegalPage` in `lib/ai/assistant.ts`), so
+  it never restates a policy in its own words. They stay in search and `llms.txt`.
 
 ### Page templates
 
@@ -164,8 +185,9 @@ never a build variable.
 - Never commit competitive analysis or screenshots of third-party sites.
   `rea-captures/` is ignored for this reason.
 - Keep `.env*` files out of Git. Commit only `.env.example` if one is needed.
-- Content in `content/` is published under CC BY 4.0 and code under Apache-2.0. Do not
-  paste text from other sources unless its license allows that.
+- Content in `content/` is published under CC BY 4.0 and code under Apache-2.0. Legal
+  pages in `content/docs/legal/` are not licensed for reuse. Do not paste text from other
+  sources unless its license allows that.
 
 ## Git
 

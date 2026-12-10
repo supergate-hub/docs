@@ -1,5 +1,9 @@
 # Default owners. Reviews are requested automatically but not required.
 * @supergate-hub/platform
 
+# Legal documents. The ruleset cannot require this review: GitHub does not let an
+# author approve their own pull request, and the owner often opens these.
+/content/docs/legal/  @supergate-jhbyun
+
 # Product content owners, once product teams exist:
 # /content/docs/cloud/  @supergate-hub/<cloud-team>

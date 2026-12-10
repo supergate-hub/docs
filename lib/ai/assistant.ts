@@ -66,7 +66,13 @@ export interface DocsIndex {
   search: (query: string, options: { limit: number; suggest?: boolean }) => Promise<DocsPage[]>;
 }
 
-export function createDocsIndex(pages: DocsPage[], { basePath = '' } = {}): DocsIndex {
+/** Pages under /legal, such as the privacy policy. Ask AI must not paraphrase them. */
+export function isLegalPage(url: string): boolean {
+  return url === '/legal' || url.startsWith('/legal/');
+}
+
+export function createDocsIndex(allPages: DocsPage[], { basePath = '' } = {}): DocsIndex {
+  const pages = allPages.filter((page) => !isLegalPage(page.url));
   const index = new Document<IndexedPage>({
     document: {
       id: 'url',
