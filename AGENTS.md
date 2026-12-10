@@ -50,7 +50,7 @@ Run `pnpm lint`, `pnpm types:check`, and `pnpm build` before committing.
 | `components/mdx.tsx`                                | Components available in MDX without imports                                                                       |
 | `components/search-dialog.tsx`                      | Search dialog that queries the exported index in the browser                                                      |
 | `app/(docs)/`                                       | Docs layout and the catch-all page route at the site root                                                         |
-| `components/top-navbar.tsx`                         | Desktop navbar over the Spacious layout: logo, Docs and Legal tabs, GitHub, theme, Contact, Log in                |
+| `components/top-navbar.tsx`                         | Desktop navbar over the Spacious layout: logo, Docs and Legal tabs, GitHub, theme, Contact, Get Started           |
 | `app/global.css`                                    | Theme colors, and the VESSL-style frame and sidebar styles, which select Spacious's markup                        |
 | `app/api/search/`                                   | Search index, exported at build time                                                                              |
 | `app/llms.txt`, `app/llms-full.txt`, `app/llms.mdx` | Machine-readable docs for AI agents                                                                               |

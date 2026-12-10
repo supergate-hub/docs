@@ -50,7 +50,7 @@ export function TopNavbar() {
           href="https://hub.supergate.cloud"
           className="rounded-lg bg-brand px-2.5 py-1.5 text-sm font-semibold text-white transition-opacity hover:opacity-90"
         >
-          Log in
+          Get Started
         </a>
       </div>
     </header>
