@@ -4,16 +4,18 @@ import Link from 'fumadocs-core/link';
 import { buttonVariants } from 'fumadocs-ui/components/ui/button';
 import { usePathname } from 'next/navigation';
 import { cn } from '@/lib/cn';
-import { isLegalPath } from '@/lib/product';
+import { getSection, type Section } from '@/lib/product';
 
-// The docs and the legal pages are two sections, switched here like tabs.
-const sections = [
-  { title: 'Docs', url: '/', legal: false },
-  { title: 'Legal', url: '/legal', legal: true },
+// The product docs, pricing, and legal pages are sections, switched here like tabs. The
+// mobile navbar is narrow, so it uses the short titles.
+const tabs: { title: string; short: string; url: string; section?: Section }[] = [
+  { title: 'Explore docs', short: 'Docs', url: '/' },
+  { title: 'Pricing', short: 'Pricing', url: '/pricing', section: 'pricing' },
+  { title: 'Legal', short: 'Legal', url: '/legal', section: 'legal' },
 ];
 
 /**
- * `navbar`: full-height tabs in the desktop navbar, like VESSL's docs.
+ * `navbar`: full-height tabs in the desktop navbar.
  * `compact`: small buttons in the mobile navbar.
  */
 export function SectionLinks({
@@ -23,7 +25,7 @@ export function SectionLinks({
   variant?: 'navbar' | 'compact';
   className?: string;
 }) {
-  const inLegal = isLegalPath(usePathname());
+  const current = getSection(usePathname());
 
   return (
     <nav
@@ -34,12 +36,12 @@ export function SectionLinks({
         className,
       )}
     >
-      {sections.map((section) => {
-        const active = section.legal === inLegal;
+      {tabs.map((tab) => {
+        const active = tab.section === current;
         return (
           <Link
-            key={section.url}
-            href={section.url}
+            key={tab.url}
+            href={tab.url}
             aria-current={active ? 'page' : undefined}
             className={cn(
               variant === 'navbar'
@@ -49,7 +51,7 @@ export function SectionLinks({
               variant === 'compact' && active && 'font-medium',
             )}
           >
-            {section.title}
+            {variant === 'navbar' ? tab.title : tab.short}
           </Link>
         );
       })}

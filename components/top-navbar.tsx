@@ -13,14 +13,14 @@ const github = resolveLinkItems({
   githubUrl: `https://github.com/${gitConfig.user}/${gitConfig.repo}`,
 }).find((item) => item.type === 'icon');
 
-// Full-width navbar above the sidebar and the page panel on wider screens, laid out like
-// VESSL's docs: the logo on the left, then the section tabs, then the site actions. Its height
+// Full-width navbar above the sidebar and the page panel on wider screens: the logo on the
+// left, then the section tabs, then the site actions. Its height
 // is --fd-banner-height in app/global.css, which the Spacious layout sizes itself below.
 export function TopNavbar() {
   return (
     <header className="flex h-(--fd-banner-height) items-center gap-6 bg-fd-card ps-7 pe-4 max-md:hidden">
       <Link href="/" aria-label="Supergate Docs home" className="me-auto">
-        <SupercloudLogo className="h-6 w-auto text-black dark:text-white" />
+        <SupercloudLogo className="h-8 w-auto text-black dark:text-white" />
       </Link>
       <SectionLinks variant="navbar" />
       <div className="flex items-center gap-1">

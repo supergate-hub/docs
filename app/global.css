@@ -54,7 +54,7 @@ body {
   background-color: var(--color-fd-background);
 }
 
-/* VESSL-like light palette: a near-white canvas behind the navbar and sidebar, white panels. */
+/* Light palette: a near-white canvas behind the navbar and sidebar, white panels. */
 :root:not(.dark) {
   --color-fd-background: #ffffff;
   --color-fd-card: #f7f7f8;
@@ -65,7 +65,7 @@ body {
 }
 
 /*
- * VESSL-style frame on wider screens: a full-width navbar (components/top-navbar.tsx) over the
+ * Frame on wider screens: a full-width navbar (components/top-navbar.tsx) over the
  * sidebar and the page panel. Spacious sizes itself below a banner of --fd-banner-height.
  */
 @media (width >= 48rem) {
@@ -84,7 +84,7 @@ body {
   }
 }
 
-/* Sidebar items and group labels, sized and colored like VESSL's. */
+/* Sidebar items and group labels: roomier rows, darker labels. */
 #nd-sidebar a[data-active] {
   border-radius: 0.75rem;
   padding: 0.375rem 0.75rem 0.375rem 1rem;

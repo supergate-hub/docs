@@ -50,8 +50,8 @@ Run `pnpm lint`, `pnpm types:check`, and `pnpm build` before committing.
 | `components/mdx.tsx`                                | Components available in MDX without imports                                                                       |
 | `components/search-dialog.tsx`                      | Search dialog that queries the exported index in the browser                                                      |
 | `app/(docs)/`                                       | Docs layout and the catch-all page route at the site root                                                         |
-| `components/top-navbar.tsx`                         | Desktop navbar over the Spacious layout: logo, Docs and Legal tabs, GitHub, theme, Contact, Get Started           |
-| `app/global.css`                                    | Theme colors, and the VESSL-style frame and sidebar styles, which select Spacious's markup                        |
+| `components/top-navbar.tsx`                         | Desktop navbar over the Spacious layout: logo, section tabs, GitHub, theme, Contact, Get Started                  |
+| `app/global.css`                                    | Theme colors, and the navbar frame and sidebar styles, which select Spacious's markup                             |
 | `app/api/search/`                                   | Search index, exported at build time                                                                              |
 | `app/llms.txt`, `app/llms-full.txt`, `app/llms.mdx` | Machine-readable docs for AI agents                                                                               |
 | `app/og/`                                           | Generated Open Graph images                                                                                       |
@@ -61,8 +61,8 @@ Run `pnpm lint`, `pnpm types:check`, and `pnpm build` before committing.
 
 Do not edit generated output in `.source/`, `.next/`, or `out/`.
 
-The layout follows VESSL's docs: a full-width navbar, the sidebar on a light canvas, and the
-page in a white panel. `app/global.css` hides the Spacious sidebar's logo row and restyles its
+The layout puts a full-width navbar over the sidebar, which sits on a light canvas, and shows
+the page in a white panel. `app/global.css` hides the Spacious sidebar's logo row and restyles its
 items through `#nd-sidebar` selectors, so check the sidebar in the browser after a Fumadocs
 update.
 
@@ -160,10 +160,10 @@ never a build variable.
 
 `content/docs/legal/` holds the privacy policy, the cookie list, and the website terms of
 use, and later the service terms for the console. Its `index.mdx` is an overview that lists
-them. It is a root folder, so it gets its own sidebar, but it is not a product: it stays out
-of `products` in `lib/product.ts` and out of the product dropdown, which `SectionLayout`
-hides on legal pages. The Docs and Legal links in the page header and the mobile navbar
-(`components/section-links.tsx`) switch between the two sections like tabs.
+them. Like `content/docs/pricing/`, it is a root folder with its own sidebar that is not a
+product: both are listed in `sections` in `lib/product.ts`, stay out of the product dropdown
+(which `SectionLayout` hides on their pages), and are reached from the Explore docs, Pricing,
+and Legal tabs in the navbar and the mobile navbar (`components/section-links.tsx`).
 
 - A commit here is public as soon as it is pushed, even on a branch. Draft and review
   legal text elsewhere, and commit only text that @supergate-jhbyun has approved.
