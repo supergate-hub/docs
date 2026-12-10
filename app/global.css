@@ -53,3 +53,62 @@ html > body[data-scroll-locked] {
 body {
   background-color: var(--color-fd-background);
 }
+
+/* Light palette: a near-white canvas behind the navbar and sidebar, white panels. */
+:root:not(.dark) {
+  --color-fd-background: #ffffff;
+  --color-fd-card: #f7f7f8;
+}
+
+#nd-page-panel {
+  box-shadow: none;
+}
+
+/*
+ * Frame on wider screens: a full-width navbar (components/top-navbar.tsx) over the
+ * sidebar and the page panel. Spacious sizes itself below a banner of --fd-banner-height.
+ */
+@media (width >= 48rem) {
+  :root {
+    --fd-banner-height: 3.5rem;
+  }
+
+  /* The navbar carries the logo, so the sidebar drops its own logo row and starts with the
+     product menu and search. These selectors follow the Spacious sidebar's markup. */
+  #nd-sidebar > div > div:first-child {
+    display: none;
+  }
+
+  #nd-sidebar > div > div:nth-child(2) {
+    padding-top: 0.5rem;
+  }
+}
+
+/* Sidebar items and group labels: roomier rows, darker labels. */
+#nd-sidebar a[data-active] {
+  border-radius: 0.75rem;
+  padding: 0.375rem 0.75rem 0.375rem 1rem;
+}
+
+#nd-sidebar a[data-active='false'] {
+  color: color-mix(in oklab, var(--color-fd-foreground) 78%, transparent);
+}
+
+#nd-sidebar a[data-active='false']:hover {
+  color: var(--color-fd-foreground);
+}
+
+#nd-sidebar p {
+  margin-bottom: 0.5rem;
+  padding-inline: 1rem;
+  font-size: 0.875rem;
+  color: var(--color-fd-foreground);
+}
+
+/* Search and the product menu as white cards on the gray canvas. */
+#nd-sidebar button[data-search-full],
+#nd-sidebar button[data-search-full] + *,
+#nd-sidebar > div > div:nth-child(2) > div:has(> button) {
+  background-color: var(--color-fd-background);
+  box-shadow: 0 1px 2px rgb(0 0 0 / 0.04);
+}
