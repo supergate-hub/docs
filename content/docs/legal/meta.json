@@ -1,0 +1,7 @@
+{
+  "title": "Legal",
+  "description": "Privacy, cookies, and terms",
+  "icon": "Scale",
+  "root": true,
+  "pages": ["privacy", "cookies", "terms-of-use"]
+}

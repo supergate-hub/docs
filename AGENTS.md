@@ -151,9 +151,9 @@ never a build variable.
 
 ### Legal pages
 
-`content/docs/legal/` holds the privacy policy and the cookie list, and later the terms
-of service. It is a root folder like a product, but not a product, so leave it out of
-`lib/product.ts`.
+`content/docs/legal/` holds the privacy policy, the cookie list, and the website terms of
+use, and later the service terms for the console. It is a root folder like a product, but
+not a product, so leave it out of `lib/product.ts`.
 
 - A commit here is public as soon as it is pushed, even on a branch. Draft and review
   legal text elsewhere, and commit only text that @supergate-jhbyun has approved.
